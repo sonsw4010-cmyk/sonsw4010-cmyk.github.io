@@ -103,6 +103,10 @@
             <span class="metric-pill">1,226-D 특징 · 2,940 학습 클립</span>
             <span class="metric-pill">Docker Compose 5개 서비스</span>
           </div>
+          <figure class="project-visual">
+            <img src="assets/vision-architecture.svg" alt="Vision Action Platform 5-컨테이너 비동기 아키텍처 다이어그램" loading="lazy" />
+            <figcaption>Docker Compose 5-컨테이너 비동기 추론 파이프라인 (Django/DRF · Redis · Celery · FastAPI · PostgreSQL)</figcaption>
+          </figure>
           <dl class="detail-grid">
             <dt>역할</dt>
             <dd><strong>단독 설계 · 풀스택 &amp; AI 서빙 구현</strong> (5-컨테이너 아키텍처, 1:N DB 모델링, 비동기 추론 파이프라인, SSRF 보안 방어, 대시보드)</dd>
@@ -144,6 +148,16 @@
             <span class="metric-pill">RTX 3060 순수 추론 22.15 ms</span>
             <span class="metric-pill">기술 보고서 8종</span>
           </div>
+          <div class="visual-grid">
+            <figure class="project-visual">
+              <img src="assets/beans-perf.png" alt="동기 vs 비동기 및 Redis 캐시 지연시간 비교 차트" loading="lazy" />
+              <figcaption>Sync vs Async · Cache MISS/HIT 지연시간 실측 차트</figcaption>
+            </figure>
+            <figure class="project-visual">
+              <img src="assets/beans-architecture.png" alt="FastAPI ResNet-18 동기·비동기 서빙 아키텍처" loading="lazy" />
+              <figcaption>FastAPI · Celery · Redis · PostgreSQL 이중 서빙 구조</figcaption>
+            </figure>
+          </div>
           <dl class="detail-grid">
             <dt>역할</dt>
             <dd><strong>단독 구현 · 비동기 서빙 최적화 &amp; 벤치마크</strong> (ResNet-18 파인튜닝, 동기/비동기 이중 아키텍처, 지연 시간 실측 및 기술 보고서 8종)</dd>
@@ -182,7 +196,41 @@
           </p>
           <div class="metric-row">
             <span class="metric-pill">Augmentation · VAE · GAN · WGAN-GP · Diffusion</span>
-            <span class="metric-pill">이미지 QA &amp; Leakage 검증</span>
+            <span class="metric-pill">Day 01 QA 838/838 · Leakage 0건</span>
+            <span class="metric-pill">Day 02 Exact Duplicate 자동 검출</span>
+          </div>
+          <div class="mini-table-wrap">
+            <table class="compare-table" aria-label="합성 데이터 5종 비교 요약">
+              <thead>
+                <tr>
+                  <th>기법</th>
+                  <th>관찰 결과</th>
+                  <th>학습 투입 판단</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Augmentation</strong></td>
+                  <td>색·형태 유지, 838장 QA 100% PASS · Leakage 0건</td>
+                  <td><span class="status-ok">즉시 사용 가능</span></td>
+                </tr>
+                <tr>
+                  <td><strong>VAE</strong></td>
+                  <td>실루엣·색상 복원 안정적(Val Loss 0.0053), 표면 흐림</td>
+                  <td><span class="status-hold">참고용</span></td>
+                </tr>
+                <tr>
+                  <td><strong>DCGAN / WGAN-GP</strong></td>
+                  <td>DCGAN 다양성 부족 / WGAN-GP 다양성 개선·일부 왜곡</td>
+                  <td><span class="status-hold">보류 · 개선 필요</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Diffusion (sd-turbo)</strong></td>
+                  <td>가장 선명하나 구조 Artifact·중복(Apple 38/40, Banana 37/39)</td>
+                  <td><span class="status-cond">Human QA 선별 후 후보</span></td>
+                </tr>
+              </tbody>
+            </table>
           </div>
           <dl class="detail-grid">
             <dt>역할</dt>
@@ -197,7 +245,7 @@
               <code>06_qa_images.py</code>(이미지 QA) 및 <code>07_check_leakage.py</code>(누수 검증) 구축.
             </dd>
             <dt>결과</dt>
-            <dd>전통 증강부터 VAE·GAN·WGAN-GP·Diffusion까지 동일 기준으로 재현 가능한 8단계 파이프라인과 QA·Leakage 검증 체크리스트 확보.</dd>
+            <dd>Day 01 증강 <strong>838장 QA 100% PASS · Leakage 0건</strong> 검증, Day 02 Apple(<strong>38/40 PASS</strong>)·Banana(<strong>37/39 PASS</strong>) Automatic QA로 동일 Prompt+Seed 중복(각 2건) 자동 검출 및 Human QA 선별 기준 수립.</dd>
             <dt>한계</dt>
             <dd>단일 과일 클래스 중심 실험이라 복합 배경이나 산업 현장 이미지에 대한 다운스트림 분류 성능 비교는 추가 과제로 남김.</dd>
           </dl>
@@ -221,24 +269,35 @@
       <div class="two-col">
         <article class="mini-card">
           <div class="mini-top">
-            <span class="badge badge-subtle">팀 프로젝트 · Data-Centric QA · 라벨링 검수</span>
-            <a class="repo-link" href="https://github.com/ariuck/group_3" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            <span class="badge badge-subtle">팀 프로젝트 · 데이터 QA · YOLO 개선 · PR #30</span>
+            <div class="mini-links">
+              <a class="repo-link" href="https://github.com/ariuck/group_3/pull/30" target="_blank" rel="noopener noreferrer">PR #30 ↗</a>
+              <a class="repo-link" href="https://github.com/ariuck/group_3" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            </div>
           </div>
           <h3>조각김치(배추) 이물검출 AI 서빙 및 품질 분석 시스템</h3>
           <p>
-            제조 라인 배추 이미지의 이물을 YOLO11로 검출하고 Django/DRF·FastAPI·Lakehouse 대시보드로
-            품질 판정(<code>OK/NG/UNKNOWN</code>)을 제공하는 팀 프로젝트입니다.
-            <strong>학습 데이터 라벨링 및 휴먼 QA(오라벨·경계 케이스 검수)</strong>를 담당해 검출 모델의 데이터 품질 기준을 정립하는 데 기여했습니다.
+            제조 라인 배추 이미지의 이물을 <code>YOLO11</code>로 검출하고
+            <strong>Django/DRF · JWT · Redis · Celery · FastAPI · PostgreSQL · Lakehouse</strong> 및
+            <strong>Docker Compose(7컨테이너) · Prometheus · Grafana</strong>까지 연결한 팀 프로젝트입니다.
           </p>
+          <ul class="mini-list">
+            <li><strong>데이터 라벨링 &amp; 휴먼 QA</strong>: 오라벨·경계 케이스 검수로 학습 데이터 품질 기준 정립</li>
+            <li><strong>YOLO v6 성능 개선 실험</strong>: P2 COCO 시프트 넥(89.9%) 이식·소형 갈변 보호 증강·cls 손실 2배 2-seed(<code>exp160~166</code>)</li>
+            <li><strong>관리자 화면 &amp; 파이프라인 검수</strong>: 관리자 화면(<code>SCR-07</code>) 설계 및 DB·문서·코드 일관성 검수(<a class="inline-link" href="https://github.com/ariuck/group_3/pull/30" target="_blank" rel="noopener noreferrer">PR #30 Merged</a>)</li>
+          </ul>
           <div class="tag-row">
-            <span>YOLO11</span><span>Data Labeling</span><span>Human QA</span><span>FastAPI</span><span>Django/DRF</span>
+            <span>YOLO11</span><span>Data QA</span><span>FastAPI</span><span>Django/DRF</span><span>Docker 7 svcs</span>
           </div>
         </article>
 
         <article class="mini-card">
           <div class="mini-top">
             <span class="badge badge-subtle">졸업작품 · 학사논문 공동저자 (2026.10)</span>
-            <a class="repo-link" href="https://github.com/wlgptjd333/body-hero" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            <div class="mini-links">
+              <a class="repo-link" href="https://github.com/wlgptjd333/body-hero/releases/tag/v1.1.0" target="_blank" rel="noopener noreferrer">v1.1.0 ↗</a>
+              <a class="repo-link" href="https://github.com/wlgptjd333/body-hero" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            </div>
           </div>
           <h3>Body Hero — 단일 웹캠 기반 실시간 2D 복싱 체감형 게임</h3>
           <p>
@@ -267,24 +326,24 @@
       </div>
       <div class="stack-grid">
         <div class="stack-box">
-          <h3>AI · Computer Vision</h3>
+          <h3>AI · Vision</h3>
           <div class="tag-row">
-            <span>Python</span><span>PyTorch</span><span>YOLO11 Pose</span><span>OpenCV</span>
-            <span>ResNet-18</span><span>scikit-learn</span><span>VAE / GAN / Diffusion</span>
+            <span>Python</span><span>PyTorch</span><span>YOLO11</span><span>OpenCV</span>
+            <span>scikit-learn</span><span>Hugging Face</span><span>MediaPipe</span>
           </div>
         </div>
         <div class="stack-box">
-          <h3>Backend · Model Serving</h3>
+          <h3>Backend · Serving</h3>
           <div class="tag-row">
-            <span>FastAPI</span><span>Django</span><span>Django REST Framework</span>
-            <span>Celery</span><span>Redis</span><span>PostgreSQL</span><span>REST API</span>
+            <span>FastAPI</span><span>Django</span><span>DRF</span>
+            <span>Celery</span><span>Redis</span><span>JWT</span><span>PostgreSQL</span><span>REST API</span>
           </div>
         </div>
         <div class="stack-box">
-          <h3>Data · Infra · Tools</h3>
+          <h3>Data · Infra</h3>
           <div class="tag-row">
             <span>Docker Compose</span><span>Pandas</span><span>NumPy</span>
-            <span>Chart.js</span><span>Git / GitHub</span><span>WSL2 Ubuntu</span>
+            <span>Chart.js</span><span>pytest</span><span>Git / GitHub</span><span>Linux</span>
           </div>
         </div>
       </div>
