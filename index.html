@@ -181,7 +181,7 @@
               조건별 5회 반복 지연 시간 측정과 아키텍처·API·DB·성능·테스트 보고서 8종 작성.
             </dd>
             <dt>결과</dt>
-            <dd>Validation 정확도 <strong>76.7%</strong>. 비동기 접수 시 HTTP 응답 중앙값 <strong>210 ms → 40 ms (80.95% 단축)</strong>, RTX 3060 GPU 가속 시 순수 추론 <strong>22.15 ms</strong>(워커 18.71 ms) 달성.</dd>
+            <dd>Validation 정확도 <strong>76.7%</strong>. 비동기 접수 시 HTTP 응답 중앙값 <strong>210 ms → 40 ms (80.95% 단축)</strong>, RTX 3060 GPU 가속 시 순수 추론 <strong>22.15 ms</strong>(워커 18.71 ms) 달성 및 <strong>GitHub Actions CI(<code>pytest</code>) 자동 검증</strong>.</dd>
             <dt>한계</dt>
             <dd>Head-only 3 Epoch 기준선 학습이라 Full Fine-tuning 시 정확도 개선 여지가 있으며, 단일 워커(<code>concurrency=1</code>) 기준 측정으로 다중 워커 부하 테스트는 미실시.</dd>
           </dl>
