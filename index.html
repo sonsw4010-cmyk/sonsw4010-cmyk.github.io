@@ -29,8 +29,8 @@
       <nav class="nav" aria-label="주요 메뉴">
         <a href="#projects">Projects</a>
         <a href="#team">Team</a>
+        <a href="#how-i-work">How I Work</a>
         <a href="#stack">Tech Stack</a>
-        <a href="#more">More</a>
         <a href="#education">Education</a>
       </nav>
       <div class="header-actions">
@@ -60,6 +60,17 @@
         <a class="btn btn-secondary" href="mailto:sonsw76@gmail.com">sonsw76@gmail.com</a>
         <a class="btn btn-secondary" href="#projects">대표 프로젝트</a>
       </div>
+    </section>
+
+    <!-- Now Banner -->
+    <section class="now-banner" aria-label="현재 진행 중인 작업">
+      <div class="now-left">
+        <span class="now-pill"><span class="now-dot" aria-hidden="true"></span>NOW</span>
+        <p class="now-text">
+          Vision AI 서빙 아키텍처 고도화와 <strong>조각김치 이물검출 팀 프로젝트(3조)</strong> 모델·파이프라인 품질 개선을 진행하고 있습니다.
+        </p>
+      </div>
+      <a class="repo-link now-link" href="https://github.com/ariuck/group_3" target="_blank" rel="noopener noreferrer">진행 중 저장소 ↗</a>
     </section>
 
     <!-- Highlights -->
@@ -345,6 +356,51 @@
           <div class="tag-row">
             <span>MediaPipe Pose</span><span>1D-CNN</span><span>66,300 Frames</span><span>Godot 4</span><span>몬스터 디자인</span>
           </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- How I Work -->
+    <section id="how-i-work" class="section">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">How I Work</h2>
+          <p class="section-desc">모델 학습부터 서빙·문서화까지 지키려고 하는 3가지 기준입니다.</p>
+        </div>
+      </div>
+      <div class="principles-grid">
+        <article class="principle-card">
+          <div class="principle-head">
+            <span class="principle-num">01</span>
+            <h3>실측과 자동 테스트로 확인합니다</h3>
+          </div>
+          <p>
+            응답 지연·캐시 적중·GPU vs CPU 트레이드오프를 직접 측정해 문서로 남기고,
+            보안 검증과 API 라우트 동작은 <code>pytest</code>·Django 테스트로 확인합니다.
+          </p>
+          <span class="principle-tag">보고서 8종 · pytest · GitHub Actions CI</span>
+        </article>
+        <article class="principle-card">
+          <div class="principle-head">
+            <span class="principle-num">02</span>
+            <h3>데이터 품질과 누수를 먼저 점검합니다</h3>
+          </div>
+          <p>
+            보기 좋은 결과보다 학습 적합성을 우선합니다. Train/Val/Test 경계 누수 0건 확인과
+            Automatic QA·Human QA 검수 기준으로 데이터 신뢰성을 확보합니다.
+          </p>
+          <span class="principle-tag">QA 838/838 PASS · Leakage 0건</span>
+        </article>
+        <article class="principle-card">
+          <div class="principle-head">
+            <span class="principle-num">03</span>
+            <h3>실패한 실험과 한계까지 코드와 맞춥니다</h3>
+          </div>
+          <p>
+            효과가 없던 개선 실험과 환경별 제약을 숨기지 않고 수치로 기록하며,
+            ERD·API 명세·문서를 실제 코드와 일치시킵니다.
+          </p>
+          <span class="principle-tag">exp160~166 탈락 기록 · PR #30</span>
         </article>
       </div>
     </section>
