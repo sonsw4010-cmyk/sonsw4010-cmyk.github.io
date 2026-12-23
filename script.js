@@ -32,7 +32,7 @@
   }
 
   const filterButtons = document.querySelectorAll(".filter-btn");
-  const cards = document.querySelectorAll(".project-card");
+  const cards = document.querySelectorAll("#projects .project-card");
 
   filterButtons.forEach((btn) => {
     btn.addEventListener("click", () => {
