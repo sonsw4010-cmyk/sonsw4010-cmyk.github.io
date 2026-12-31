@@ -63,14 +63,14 @@
     </section>
 
     <!-- Now Banner -->
-    <section class="now-banner" aria-label="현재 진행 중인 작업">
+    <section class="now-banner" aria-label="최근 완료한 작업">
       <div class="now-left">
-        <span class="now-pill"><span class="now-dot" aria-hidden="true"></span>NOW</span>
+        <span class="now-pill"><span class="now-dot" aria-hidden="true"></span>RECENT</span>
         <p class="now-text">
-          Vision AI 서빙 아키텍처 고도화와 <strong>조각김치 이물검출 팀 프로젝트(3조)</strong> 모델·파이프라인 품질 개선을 진행하고 있습니다.
+          <strong>조각김치 이물검출 팀 프로젝트(3조)</strong> — Jetson(TensorRT GPU) · Raspberry Pi 4 · 다흥 카메라 · AWS EC2 · Lakehouse 자동 대시보드까지 End-to-End 구축을 완료했습니다.
         </p>
       </div>
-      <a class="repo-link now-link" href="https://github.com/ariuck/group_3" target="_blank" rel="noopener noreferrer">진행 중 저장소 ↗</a>
+      <a class="repo-link now-link" href="https://github.com/ariuck/Conveyor_Belt_Foreign_Object_Detection_Program" target="_blank" rel="noopener noreferrer">최종 저장소 ↗</a>
     </section>
 
     <!-- Highlights -->
@@ -300,38 +300,39 @@
       <div class="project-list">
         <article class="project-card">
           <div class="project-top">
-            <div class="project-meta"><span class="badge">6인 팀 · AI 서빙 · 화면 · 모델 실험</span></div>
-            <a class="repo-link" href="https://github.com/ariuck/group_3" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            <div class="project-meta"><span class="badge">6인 팀 · AI 서빙 · 화면 · 모델 실험 · Edge/K8s</span></div>
+            <a class="repo-link" href="https://github.com/ariuck/Conveyor_Belt_Foreign_Object_Detection_Program" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
           </div>
           <h3 class="project-title">조각김치(배추) 이물검출 AI 서빙 및 품질 분석 시스템</h3>
           <p class="project-summary">
-            제조 라인에서 찍은 배추 이미지의 이물을 YOLO11로 찾고, 판정 결과를 검사 화면과 품질 대시보드로 보여주는 웹 시스템입니다.
-            아래는 제가 맡은 부분이며, 링크를 누르면 해당 커밋을 볼 수 있습니다.
+            제조 라인에서 다흥 카메라로 촬영한 배추 이미지의 이물을 Jetson(TensorRT GPU) · YOLO11로 검출하고,
+            판정 결과를 검사 화면·Raspberry Pi 웹 신호등·Lakehouse 자동 집계 품질 대시보드까지 연결한 End-to-End AI 웹 시스템입니다.
+            아래는 제가 맡은 부분이며, 링크를 누르면 해당 커밋·PR을 볼 수 있습니다.
           </p>
           <dl class="detail-grid">
             <dt>AI 서빙</dt>
-            <dd>FastAPI 추론 서버의 첫 버전을 만들고 Django와 연동 (<a class="inline-link" href="https://github.com/ariuck/group_3/commit/8598c3e" target="_blank" rel="noopener noreferrer">커밋</a>)</dd>
+            <dd>FastAPI 추론 서버의 첫 버전을 만들고 Django와 연동 (<a class="inline-link" href="https://github.com/ariuck/Conveyor_Belt_Foreign_Object_Detection_Program/commit/8598c3e" target="_blank" rel="noopener noreferrer">커밋</a>)</dd>
             <dt>화면</dt>
-            <dd>회원가입·로그인·검사·이력·인수인계·판정 검토 화면 6종의 첫 버전 구현 (<a class="inline-link" href="https://github.com/ariuck/group_3/commit/968551b" target="_blank" rel="noopener noreferrer">커밋</a>)</dd>
-            <dt>설계</dt>
-            <dd>DB 설계 초안 작성 (<a class="inline-link" href="https://github.com/ariuck/group_3/commit/00fcb96" target="_blank" rel="noopener noreferrer">커밋</a>), 이후 ERD·API 명세·화면 설계서를 실제 코드와 맞게 정리 (<a class="inline-link" href="https://github.com/ariuck/group_3/pull/30" target="_blank" rel="noopener noreferrer">PR #30</a>)</dd>
-            <dt>데이터</dt>
-            <dd>학습 이미지 900장 중 188장 라벨링, 최종 데이터 증빙 정리</dd>
+            <dd>회원가입·로그인·검사·이력·인수인계·판정 검토 화면 6종의 첫 버전 구현 (<a class="inline-link" href="https://github.com/ariuck/Conveyor_Belt_Foreign_Object_Detection_Program/commit/968551b" target="_blank" rel="noopener noreferrer">커밋</a>)</dd>
+            <dt>설계 · 문서</dt>
+            <dd>DB 설계 초안 작성 (<a class="inline-link" href="https://github.com/ariuck/Conveyor_Belt_Foreign_Object_Detection_Program/commit/00fcb96" target="_blank" rel="noopener noreferrer">커밋</a>), 전체 문서 16종·코드 정합성 대조 및 최종 산출물·시연 영상 정리 (<a class="inline-link" href="https://github.com/ariuck/Conveyor_Belt_Foreign_Object_Detection_Program/pull/30" target="_blank" rel="noopener noreferrer">PR #30</a> · <a class="inline-link" href="https://github.com/ariuck/Conveyor_Belt_Foreign_Object_Detection_Program/pull/135" target="_blank" rel="noopener noreferrer">PR #135</a>)</dd>
+            <dt>데이터 · 운영</dt>
+            <dd>학습 이미지 900장 중 188장 라벨링, PostgreSQL 커넥션 풀 최적화(<code>CONN_MAX_AGE=60</code>), Kubernetes 장애 복구·HPA 검증, Raspberry Pi 4 · Jetson 추론 연동</dd>
           </dl>
           <div class="mini-table-wrap">
             <table class="compare-table" aria-label="담당한 모델 개선 실험">
               <thead><tr><th>담당한 모델 실험</th><th>mAP50-95 (Val 104장)</th><th>판단</th></tr></thead>
               <tbody>
-                <tr><td><strong>작은 물체용 P2 검출층</strong> · <a class="inline-link" href="https://github.com/ariuck/group_3/commit/a1789d1" target="_blank" rel="noopener noreferrer">exp160~163</a></td><td>기준 0.753 → 0.724</td><td><span class="status-hold">제외</span></td></tr>
-                <tr><td><strong>확대 폭 축소 · 분류 손실 2배</strong> · <a class="inline-link" href="https://github.com/ariuck/group_3/commit/1178d49" target="_blank" rel="noopener noreferrer">exp164</a>, <a class="inline-link" href="https://github.com/ariuck/group_3/commit/5638a79" target="_blank" rel="noopener noreferrer">165~166</a></td><td>0.771 → 0.766 / 0.762</td><td><span class="status-hold">효과 없음</span></td></tr>
-                <tr><td><strong>박스 손실 강화 마무리 학습</strong> · <a class="inline-link" href="https://github.com/ariuck/group_3/commit/8f2cb33" target="_blank" rel="noopener noreferrer">exp167~169</a></td><td>0.775 → 0.780 (3회 평균)</td><td><span class="status-hold">오차 범위</span></td></tr>
-                <tr><td><strong>위 3개 모델 앙상블(WBF)</strong></td><td><strong>0.802</strong> · 장당 228 ms</td><td><span class="status-ok">+0.02 상승</span></td></tr>
+                <tr><td><strong>작은 물체용 P2 검출층</strong> · <a class="inline-link" href="https://github.com/ariuck/Conveyor_Belt_Foreign_Object_Detection_Program/commit/a1789d1" target="_blank" rel="noopener noreferrer">exp160~163</a></td><td>기준 0.753 → 0.724</td><td><span class="status-hold">제외</span></td></tr>
+                <tr><td><strong>확대 폭 축소 · 분류 손실 2배</strong> · <a class="inline-link" href="https://github.com/ariuck/Conveyor_Belt_Foreign_Object_Detection_Program/commit/1178d49" target="_blank" rel="noopener noreferrer">exp164</a>, <a class="inline-link" href="https://github.com/ariuck/Conveyor_Belt_Foreign_Object_Detection_Program/commit/5638a79" target="_blank" rel="noopener noreferrer">165~166</a></td><td>0.771 → 0.766 / 0.762</td><td><span class="status-hold">효과 없음</span></td></tr>
+                <tr><td><strong>박스 손실 강화 마무리 학습</strong> · <a class="inline-link" href="https://github.com/ariuck/Conveyor_Belt_Foreign_Object_Detection_Program/commit/8f2cb33" target="_blank" rel="noopener noreferrer">exp167~169</a></td><td>0.775 → 0.780 (3회 평균)</td><td><span class="status-hold">오차 범위</span></td></tr>
+                <tr><td><strong>위 3개 모델 앙상블(WBF) · Model Soup</strong> · <a class="inline-link" href="https://github.com/ariuck/Conveyor_Belt_Foreign_Object_Detection_Program/commit/3812cd3" target="_blank" rel="noopener noreferrer">soup2</a></td><td><strong>0.802 ~ 0.8036</strong> · 장당 225 ms</td><td><span class="status-ok">+0.02 상승</span></td></tr>
               </tbody>
             </table>
           </div>
           <p class="flow-note">검증용 이미지로만 비교한 값이며 최종 Test 점수가 아닙니다. 시드에 따라 ±0.01 정도 흔들려, 그보다 작은 차이는 개선으로 보지 않았습니다.</p>
           <div class="tag-row">
-            <span>YOLO11</span><span>FastAPI</span><span>Django/DRF</span><span>JavaScript</span><span>PostgreSQL</span><span>데이터 라벨링</span>
+            <span>YOLO11</span><span>FastAPI</span><span>Django/DRF</span><span>PostgreSQL</span><span>Kubernetes</span><span>Jetson · RPi</span>
           </div>
         </article>
 
